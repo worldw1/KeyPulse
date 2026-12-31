@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "keypulse",
+  "version": "1.0.0",
+  "name": "KeyPulse",
+  "description": "Watch movement keys fade after release with left and right clicks per second.",
+  "authors": [
+    "worldw1"
+  ],
+  "environment": "client",
+  "license": "All Rights Reserved",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "entrypoints": {
+    "client": [
+      "dev.worldw1.keypulse.KeyPulse"
+    ]
+  },
+  "contact": {
+    "sources": "https://github.com/worldw1/KeyPulse"
+  },
+  "mixins": [
+    "keypulse.mixins.json"
+  ],
+  "icon": "icon.png"
+}
