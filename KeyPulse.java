@@ -9,7 +9,7 @@ import net.minecraft.world.item.*;
 
 public final class KeyPulse implements ClientModInitializer {
   private static final Config C =
-      new Config("fadeMs", "240", "x", "8", "y", "122", "color", "0x89EBDA");
+      new Config("showCps", "1", "fadeMs", "240", "x", "8", "y", "122", "color", "0x89EBDA");
 
   public static int num(String key, int fallback) {
     return C.number(key, fallback, -16777215, 16777215);
@@ -46,7 +46,7 @@ public final class KeyPulse implements ClientModInitializer {
           }
           left.removeIf(v -> now - v > 1000000000L);
           right.removeIf(v -> now - v > 1000000000L);
-          label = "L " + left.size() + "  R " + right.size() + " CPS";
+          if(num("showCps",1)==1)label = "L " + left.size() + "  R " + right.size() + " CPS";
           if (!label.isEmpty()) {
             g.fill(x, y, x + mc.font.width(label) + 8, y + 12, 0xb0101724);
             g.drawString(mc.font, label, x + 4, y + 2, color, true);
