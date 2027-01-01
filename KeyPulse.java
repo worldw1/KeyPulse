@@ -12,7 +12,14 @@ public final class KeyPulse implements ClientModInitializer {
       new Config("showCps", "1", "fadeMs", "240", "x", "8", "y", "122", "color", "0x89EBDA");
 
   public static int num(String key, int fallback) {
-    return C.number(key, fallback, -16777215, 16777215);
+    return switch (key) {
+      case "showCps" -> C.number(key, fallback, 0, 1);
+      case "fadeMs" -> C.number(key, fallback, 1, 5000);
+      case "x" -> C.number(key, fallback, 0, 16384);
+      case "y" -> C.number(key, fallback, 0, 16384);
+      case "color" -> C.number(key, fallback, 0, 16777215);
+      default -> fallback;
+    };
   }
 
   long[] pressed = new long[5];
